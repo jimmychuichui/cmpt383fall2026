@@ -116,6 +116,13 @@ use the built-in functions in your implementation!):
 - `(my-filter pred? lst)`
 
 - `(my-fold-right f init lst)`
+(define (my-fold-right f init lst)
+  (cond [(empty? lst) init]
+        [else (f (first lst)(my-fold-right f init (rest lst)) )]
+
+        )
+
+  )
 
 Make sure to test them on a few inputs to make sure they work correctly.
 
@@ -124,6 +131,16 @@ Make sure to test them on a few inputs to make sure they work correctly.
 Using just one call to `fold-right` (as defined in the notes), implement the
 function `(my-filter pred? lst)` that works that same as the built-in `filter`
 function.
+(define (my-filter pred? lst)
+  (my-fold-right ?op 
+                  '() 
+                  lst)
+
+)
+
+?op
+(lambda (x y) )
+
 
 ## Question 7
 

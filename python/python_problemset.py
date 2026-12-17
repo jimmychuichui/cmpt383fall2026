@@ -112,7 +112,8 @@ def my_zip(*lists): #flag
     """
     if len(lists) < 2:
         raise ValueError("...")
-    return [(*(lst[i] for lst in lists),) for i in range(len(lists[0]))] # Note: valid syntax requires parentheses around the unpacked tuple
+    return [(A[i], B[i]) for i in range(len(lists[0]))]
+ # Note: valid syntax requires parentheses around the unpacked tuple
 
 
 def add_lists(*lists):
