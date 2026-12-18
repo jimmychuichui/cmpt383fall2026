@@ -235,6 +235,15 @@ a) (3 marks) Using a **closure**, write `make_accumulator()` that returns a func
 >>> acc(-3)
 12
 ```
+```python
+def make_accumulator():
+    n = 0
+    def add(x):
+        nonlocal n
+        n = n+x
+        return n 
+    return add
+```
 
 b) (2 marks) What does this print?
 
@@ -471,13 +480,13 @@ need to write `::`, and don't worry about the `Foldable` type class (use lists i
 
 | Expression | Most general type signature |
 |---|---|
-| `tail` | |
-| `zip` | |
-| `fmap` | |
-| `fmap (+1)` | |
+| `tail` | | [a] -> [a]
+| `zip` | |  [a] -> [b] -> [(a, b)]
+| `fmap` | |  Functor f => (a -> b) -> f a -> f b  
+| `fmap (+1)` | | Functor f, Num a => f a -> f a
 | `($)` | |
-| `getLine` | |
-| `putStrLn` | |
+| `getLine` | | IO String
+| `putStrLn` | | String -> IO ()
 | `map (\x -> (x, x))` | |
 | `\n -> \x -> x + n` | |
 | `sum . map length` | |
@@ -487,9 +496,9 @@ need to write `::`, and don't worry about the `Foldable` type class (use lists i
 
 | Expression | What it evaluates to |
 |---|---|
-| `fmap (*2) (Just 5)` | |
-| `fmap length ["hi", "cat"]` | |
-| `fmap (fmap (+1)) [Just 1, Nothing]` | |
+| `fmap (*2) (Just 5)` | |  Just 10
+| `fmap length ["hi", "cat"]` | | [2, 3]
+| `fmap (fmap (+1)) [Just 1, Nothing]` | |[Just 2, Nothing]
 | `Just 4 >>= (\x -> if x > 3 then Just (x * 10) else Nothing)` | |
 | `[1,2,3] >>= \x -> [x, -x]` | |
 | `head $ tail $ map (*3) [1..]` | |
@@ -502,6 +511,8 @@ data Tree a = Leaf | Node (Tree a) a (Tree a) deriving Show
 
 a) (4 marks) Write a `Functor` instance for `Tree` so that `fmap` applies a function to every
 value in the tree.
+
+instane 
 
 b) (1 mark) Using your instance, what does `fmap show (Node Leaf 3 Leaf)` evaluate to?
 
