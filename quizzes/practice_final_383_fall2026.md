@@ -489,7 +489,7 @@ need to write `::`, and don't worry about the `Foldable` type class (use lists i
 | `putStrLn` | | String -> IO ()
 | `map (\x -> (x, x))` | |
 | `\n -> \x -> x + n` | |
-| `sum . map length` | |
+| `sum . map length` | | [[a]] -> [Int] -> Int
 
 **D2. (6 marks)** What does each expression evaluate to? If it doesn't return a value, write
 "error".
